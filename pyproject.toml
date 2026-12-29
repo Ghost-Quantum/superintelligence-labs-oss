@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "superintelligence-labs"
+version = "0.1.0"
+description = "Modular AI agent framework: ReAct core, SQLite memory, pluggable tools"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+api = ["fastapi>=0.110", "uvicorn>=0.29"]
+dev = ["pytest>=8.0"]
+
+[tool.setuptools.packages.find]
+include = ["packages*", "apps*", "examples*", "scripts*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "packages/verticals/trading/tests"]
+pythonpath = ["."]
+addopts = "-q"
